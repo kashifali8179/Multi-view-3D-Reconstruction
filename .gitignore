@@ -12,16 +12,15 @@ venv/
 Thumbs.db
 .vscode/
 
-# Data + outputs (do not commit datasets or generated artifacts)
-/data/images/*
+# Data
+# NOTE: dataset images and COLMAP TXT model files may be included in this repo.
+# Generated reconstruction artifacts under data/output are ignored (they can exceed GitHub limits).
+
+# Generated outputs
+data/output/
+
+# Keep the placeholder if needed
 !/data/images/.gitkeep
-
-# COLMAP TXT model (intrinsics/extrinsics/points) is intentionally not committed
-/data/cameras.txt
-/data/images.txt
-/data/points3D.txt
-
-/data/output/
 
 # Common generated artifacts (if saved outside data/output)
 *.ply

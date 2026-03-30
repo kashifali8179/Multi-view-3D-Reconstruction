@@ -1,6 +1,8 @@
 # 3D Reconstruction (COLMAP + OpenCV + Open3D)
 
-This project implements a classical multi-view 3D reconstruction workflow:
+Master’s course project: this repository was developed as part of a Master’s-level coursework project.
+
+This is a course project for my master program. It implements a classical multi-view 3D reconstruction workflow:
 
 1. **Camera calibration / pose estimation (SfM)** with COLMAP (intrinsics + extrinsics).
 2. **Stereo rectification** for selected image pairs.
@@ -16,14 +18,13 @@ The COLMAP TXT model files and the images can be acquired from the ETH3D dataset
 
 https://www.eth3d.net/datasets
 
-This repo is set up to work with a small subset (e.g., 4 images) from the ETH3D **Office** scene.
+You can use ETH3D (e.g., the **Office** scene) or your own images. If you use ETH3D, download the dataset from the link above.
 
-Important: to avoid confusion/inconsistency, this repository does **not** include:
+This repo contain example data under `data/`:
 
-- the ETH3D images, and
-- the COLMAP TXT model files (`cameras.txt`, `images.txt`, `points3D.txt`) that contain intrinsics/extrinsics/3D points
+- the example images under `data/images/`
+- the matching COLMAP TXT model files under `data/` (`cameras.txt`, `images.txt`, `points3D.txt`)
 
-You must supply a consistent set of images + COLMAP model files yourself (either from ETH3D downloads/exports or by running COLMAP on your own images).
 
 ## Repository contents
 
@@ -63,7 +64,7 @@ The reconstruction script uses only images that physically exist in `data/images
 
 ### 2) Choose image pairs
 
-The script sorts the available image filenames and processes consecutive pairs (up to `pairs=25` in the call, but with 4 images you’ll effectively get 3 pairs).
+The script sorts the available image filenames and processes consecutive pairs (up to the `pairs=...` argument in the call).
 
 ### 3) Epipolar geometry and stereo rectification
 
@@ -122,20 +123,17 @@ Optional (only needed for `self_calibration_colmap.py`):
 
 ## How to run
 
-### A) Run the main reconstruction (from existing COLMAP TXT)
+### A) Run the main reconstruction
 
-1. Put images in `data/images/`.
-2. Put COLMAP TXT files in `data/`:
-   - `data/cameras.txt` (intrinsics)
-   - `data/images.txt` (extrinsics / poses)
-   - `data/points3D.txt` (3D points)
+1. Ensure your images are in `data/images/`.
+2. Ensure the matching COLMAP TXT model files are in `data/`:
+   - `cameras.txt` (intrinsics)
+   - `images.txt` (poses/extrinsics)
+   - `points3D.txt` (3D points)
 
-   These files must be consistent with your images:
-   - The image names in `images.txt` must match the filenames you placed in `data/images/` (this script matches by basename).
-   - The camera model and image size in `cameras.txt` should correspond to the same images.
+The TXT model must match your images (the image names in `images.txt` must match the filenames in `data/images/` by basename).
 
-   If you acquired images from ETH3D, download them from https://www.eth3d.net/datasets and place them in `data/images/`, then export or obtain the matching COLMAP TXT model and place it in `data/`.
-3. Run:
+Run:
 
 ```bash
 python reconstruction.py
@@ -159,11 +157,3 @@ If you want to use those results with `reconstruction.py`, you should also ensur
 
 Tip: `reconstruction.py` expects those TXT files specifically under `data/`.
 
-## GitHub notes (dataset + outputs)
-
-- `.gitignore` excludes:
-   - `data/images/*` (dataset images)
-   - `data/cameras.txt`, `data/images.txt`, `data/points3D.txt` (intrinsics/extrinsics/points)
-   - `data/output/` (generated outputs)
-
-This is intentional so anyone cloning the repo will provide their own images + calibration/model files.
