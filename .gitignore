@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Data + outputs (do not commit datasets or generated artifacts)
+/data/images/*
+!/data/images/.gitkeep
+
+# COLMAP TXT model (intrinsics/extrinsics/points) is intentionally not committed
+/data/cameras.txt
+/data/images.txt
+/data/points3D.txt
+
+/data/output/
+
+# Common generated artifacts (if saved outside data/output)
+*.ply
+*.pcd
+*.obj
+*.mtl
+*.stl
+
+# If you use a separate COLMAP workspace via self_calibration_colmap.py
+colmap_workspace/
+colmap_workspace_*/
+
+# Jupyter (if you add notebooks later)
+.ipynb_checkpoints/
